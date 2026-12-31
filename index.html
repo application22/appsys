@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0039)https://application22.github.io/appsys/ -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> نموذج طلب شغل وظيفة</title>
   <style>
     :root {
@@ -627,6 +627,13 @@
       margin-top: 8px;
     }
 
+    .photo-box { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--primary-soft); border:1px dashed var(--primary); border-radius:12px; padding:12px; }
+    .photo-preview { width:96px; height:120px; border-radius:10px; border:1px solid var(--border); background:#fff; object-fit:cover; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:11px; text-align:center; overflow:hidden; }
+    .photo-preview img { width:100%; height:100%; object-fit:cover; display:block; }
+    .photo-actions { display:flex; flex-direction:column; gap:6px; flex:1; min-width:160px; }
+    .photo-actions .hint { font-size:11px; color:var(--text-muted); line-height:1.7; }
+    .photo-actions input[type=file] { padding:6px; background:#fff; }
+    .errlist { margin:6px 18px 0 0; padding:0; line-height:1.9; }
     .page { display: none; }
     .page.active { display: block; }
 
@@ -645,6 +652,7 @@
 </head>
 <body>
   <div class="app">
+    <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="header">
       <div class="brand">
       <!-- <div class="logo-box">GAS COOL</div> -->
@@ -654,18 +662,734 @@
       </div>
     </div>
 
-    <div class="steps-bar" id="stepsBar"></div>
+    <div class="steps-bar" id="stepsBar"><div class="step-wrap"><div class="step-dot active" title="البيانات الشخصية">1</div><div class="step-line"></div></div><div class="step-wrap"><div class="step-dot" title="المؤهل والخبرات">2</div><div class="step-line"></div></div><div class="step-wrap"><div class="step-dot" title="اللغات والمهارات">3</div><div class="step-line"></div></div><div class="step-wrap"><div class="step-dot" title="المراجع والأقارب">4</div><div class="step-line"></div></div><div class="step-wrap"><div class="step-dot" title="اختبار الذكاء">5</div><div class="step-line"></div></div><div class="step-wrap"><div class="step-dot" title="ملخص التقديم">6</div></div></div>
 
     <div class="card">
-      <div class="page active" id="page-0"></div>
-      <div class="page" id="page-1"></div>
-      <div class="page" id="page-2"></div>
-      <div class="page" id="page-3"></div>
-      <div class="page" id="page-4"></div>
-      <div class="page" id="page-5"></div>
+      <div class="page active" id="page-0">
+        
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>البيانات الشخصية</div>
+        </div>
+      
+        <div class="grid-2">
+          <div class="field full">
+            <label>الاسم بالكامل <span class="req">*</span></label>
+            <input value="" oninput="setField('personal','name',this.value)">
+          </div>
+
+      
+          <div class="field">
+            <label>الجنسية</label>
+            <select onchange="setField('personal','nat',this.value)">
+              <option>مصري</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>الديانة</label>
+            <select onchange="setField('personal','rel',this.value)">
+            
+              <option></option>
+              <option>مسلم</option>
+              <option>مسيحي</option>  
+              <option>أخرى</option>
+              
+            </select>
+          </div>
+
+          <div class="field">
+            <label>تاريخ الميلاد</label>
+            <input type="date" value="" oninput="setField('personal','dob',this.value)">
+          </div>
+
+          <div class="field">
+            <label>جهة الميلاد</label>
+            <input value="" oninput="setField('personal','bplace',this.value)">
+          </div>
+
+          <div class="field full">
+            <label>محل الإقامة</label>
+            <input value="" oninput="setField('personal','addr',this.value)">
+          </div>
+
+          <div class="field">
+            <label>الحالة الاجتماعية</label>
+            <select onchange="setField('personal','marital',this.value)">
+              <option selected="">أعزب</option>
+              <option>متزوج</option>
+              <option>مطلق</option>
+              <option>أرمل</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>رقم التليفون</label>
+            <input type="tel" value="" oninput="setField('personal','phone',this.value)">
+          </div>
+
+          <div class="field">
+            <label>الرقم القومي</label>
+            <input value="" oninput="setField('personal','nid',this.value)">
+          </div>
+
+          <div class="field">
+            <label>الوظيفة المطلوب شغلها <span class="req">*</span></label>
+            <select onchange="setField('personal','job',this.value); handleJobChange();">
+              <option value="">اختر الوظيفة</option>
+              
+                <option value="مبرمج">مبرمج</option>
+              
+                <option value="مهندس">مهندس</option>
+              
+                <option value="إداري">إداري</option>
+              
+                <option value="فني">فني</option>
+              
+                <option value="سواق">سواق</option>
+              
+                <option value="عامل خدمات">عامل خدمات</option>
+              
+                <option value="محاسب">محاسب</option>
+              
+                <option value="أخصائي نظم معلومات">أخصائي نظم معلومات</option>
+              
+                <option value="أخصائي سلامة وصحة مهنية">أخصائي سلامة وصحة مهنية</option>
+              
+            </select>
+          </div>
+
+          <div class="field">
+            <label>المعاملة العسكرية</label>
+            <select onchange="setField('personal','mil',this.value)">
+              <option selected="">أدى الخدمة</option><option>معفى</option><option>مؤجل</option><option>لم يبلغ السن</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="nav">
+          <div></div>
+          <button class="btn primary" onclick="goStep(1)">التالي ←</button>
+        </div>
+      
+      </div>
+      <div class="page" id="page-1">
+          <div class="field full">
+            <label>رابط السيرة الذاتية (CV)</label>
+            <input type="url" dir="ltr" placeholder="https://drive.google.com/..." value="" oninput="setField('personal','cvDrive',this.value)">
+          </div>
+
+        
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>المؤهل الدراسي والخبرات السابقة</div>
+        </div>
+      
+        <div class="grid-2">
+          <div class="field">
+            <label>المؤهل الدراسي</label>
+            <input value="" oninput="setField('education','edu',this.value)">
+          </div>
+          <div class="field">
+            <label>الشعبة/التخصص</label>
+            <input value="" oninput="setField('education','spec',this.value)">
+          </div>
+          <div class="field">
+            <label>شهر وسنة التخرج</label>
+            <input type="month" value="" oninput="setField('education','grad',this.value)">
+          </div>
+          <div class="field">
+            <label>الجامعة / المعهد</label>
+            <input value="" oninput="setField('education','uni',this.value)">
+          </div>
+        </div>
+
+        <hr class="divider">
+        <div class="sub-title">الخبرات السابقة</div>
+        
+        <table>
+          <thead><tr><th>الوظيفة</th><th>جهة العمل</th><th>من</th><th>إلى</th><th>سبب الترك</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',0,'job',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',0,'emp',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',0,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',0,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',0,'reason',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',1,'job',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',1,'emp',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',1,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',1,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',1,'reason',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',2,'job',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',2,'emp',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',2,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',2,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','exp',2,'reason',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+        <hr class="divider">
+        <div class="sub-title">برامج ودورات تدريبية</div>
+        
+        <table>
+          <thead><tr><th>البرنامج/الدورة</th><th>جهة التدريب</th><th>من</th><th>إلى</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',0,'name',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',0,'inst',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',0,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',0,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',0,'note',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',1,'name',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',1,'inst',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',1,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',1,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',1,'note',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+              <tr>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',2,'name',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',2,'inst',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',2,'from',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',2,'to',this.value,3)">
+                  </td>
+                
+                  <td>
+                    <input value="" oninput="setArrayField('education','courses',2,'note',this.value,3)">
+                  </td>
+                
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        
+        <div class="nav">
+          <div></div>
+          <button class="btn primary" onclick="goStep(1)">التالي ←</button>
+        </div>
+      
+      </div>
+      <div class="page" id="page-2">
+        
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>اللغات الأجنبية والمهارات</div>
+        </div>
+      
+
+        <div style="overflow-x:auto;margin-bottom:14px;">
+          <table style="font-size:12px;">
+            <thead>
+              <tr>
+                <th style="width:120px;">اللغة</th>
+                <th>محادثة</th>
+                <th>قراءة</th>
+                <th>كتابة</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>
+                    الإنجليزية
+                  </td>
+                  <td>
+        <select onchange="setLangLevel('en_sp', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('en_rd', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('en_wr', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                </tr>
+              
+                <tr>
+                  <td>
+                    الفرنسية
+                  </td>
+                  <td>
+        <select onchange="setLangLevel('fr_sp', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('fr_rd', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('fr_wr', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                </tr>
+              
+                <tr>
+                  <td>
+                    <input value="" placeholder="اسم اللغة" oninput="setField('languages','otherLang',this.value)">
+                  </td>
+                  <td>
+        <select onchange="setLangLevel('ot_sp', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('ot_rd', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                  <td>
+        <select onchange="setLangLevel('ot_wr', this.value)">
+          
+            <option value="">
+              اختر المستوى
+            </option>
+          
+            <option value="ممتاز">
+              ممتاز
+            </option>
+          
+            <option value="جيد">
+              جيد
+            </option>
+          
+            <option value="متوسط">
+              متوسط
+            </option>
+          
+            <option value="ضعيف">
+              ضعيف
+            </option>
+          
+        </select>
+      </td>
+                </tr>
+              
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>المهارات والهوايات</label>
+          <textarea oninput="setField('languages','skills',this.value)"></textarea>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>ملاحظات إضافية</label>
+          <textarea oninput="setField('languages','extra',this.value)"></textarea>
+        </div>
+
+        
+        <div class="nav">
+          <div></div>
+          <button class="btn primary" onclick="goStep(1)">التالي ←</button>
+        </div>
+      
+      </div>
+      <div class="page" id="page-3">
+        
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>المراجع وبيانات الأقارب</div>
+        </div>
+      
+        <div class="sub-title" style="margin-top:0">أسماء وأرقام تليفونات ثلاثة أقارب يمكن الرجوع إليهم</div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>الاسم</th><th>صلة القرابة</th><th>جهة العمل</th><th>التليفون</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="num-cell">1</td>
+                <td><input value="" oninput="setArrayField('references','refs',0,'name',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',0,'rel',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',0,'job',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',0,'phone',this.value,3)"></td>
+              </tr>
+            
+              <tr>
+                <td class="num-cell">2</td>
+                <td><input value="" oninput="setArrayField('references','refs',1,'name',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',1,'rel',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',1,'job',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',1,'phone',this.value,3)"></td>
+              </tr>
+            
+              <tr>
+                <td class="num-cell">3</td>
+                <td><input value="" oninput="setArrayField('references','refs',2,'name',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',2,'rel',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',2,'job',this.value,3)"></td>
+                <td><input value="" oninput="setArrayField('references','refs',2,'phone',this.value,3)"></td>
+              </tr>
+            
+          </tbody>
+        </table>
+        
+        <div class="nav">
+          <div></div>
+          <button class="btn primary" onclick="goStep(1)">التالي ←</button>
+        </div>
+      
+      </div>
+      <div class="page" id="page-4">
+          
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>اختبار الذكاء</div>
+        </div>
+      
+          <div class="note-box">
+            هذه الوظيفة لا تتطلب اختبار IQ Test.
+          </div>
+          <div class="nav" style="margin-top:16px;">
+            <button class="btn prev" onclick="goStep(-1)">→ السابق</button>
+            <button class="btn primary" onclick="goStep(1)">التالي ←</button>
+          </div>
+        </div>
+      <div class="page" id="page-5">
+        
+        <div class="section-title">
+          <div class="bar"></div>
+          <div>ملخص طلب التقديم</div>
+        </div>
+      
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-label">اسم المتقدم</div>
+            <div class="stat-value">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">رابط السيرة الذاتية (CV)</div>
+            <div class="stat-value" style="direction:ltr;font-size:12px;word-break:break-all;">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">الوظيفة المطلوبة</div>
+            <div class="stat-value">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">المؤهل الدراسي</div>
+            <div class="stat-value">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">تاريخ التقديم</div>
+            <div class="stat-value">٢٢‏/١٢‏/٢٠٢٦</div>
+          </div>
+        </div>
+
+        
+          <div class="note-box">
+            هذه الوظيفة لا تتطلب اختبار IQ Test.
+          </div>
+        
+
+        
+        
+
+        <div class="note-box">
+          📋 Form No: GC-P-11/F2 | Issue Date: 5/5/2015 | Approved by Chairman &amp; Managing Director
+        </div>
+
+        <div class="nav" style="justify-content:space-between;">
+          <div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn accent" onclick="window.print()">🖨 طباعة</button>
+            <button class="btn primary" onclick="sendToSheets()">
+              📤 إرسال البيانات
+            </button>
+          </div>
+        </div>
+
+        
+          <div style="margin-top:12px;">
+            <button class="btn prev" onclick="goStep(-1)">→ السابق</button>
+          </div>
+        
+      </div>
     </div>
 
-    <div class="step-info" id="stepInfo"></div>
+    <div class="step-info" id="stepInfo">الخطوة 1 من 6 — البيانات الشخصية</div>
   </div>
 
   <script>
@@ -786,7 +1510,8 @@
     const state = {
       cur: 0,
       personal: {
-        nat: "مصرية",
+        nat: "مصري",
+        photoData: "",
         rel: "",
         marital: "أعزب",
         mil: "أدى الخدمة",
@@ -804,10 +1529,67 @@
       scriptUrl: GASCOOL_SCRIPT_URL,
       sendStatus: "idle",
       sendError: "",
+      sendErrors: [],
+      sendDuplicate: false,
+      appNo: "",
+      startedAt: Date.now(),
     };
 
+    function makeAppNo() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let r = "";
+      for (let i = 0; i < 5; i++) r += chars[Math.floor(Math.random() * chars.length)];
+      return `GC-${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${r}`;
+    }
+
+    // ── مسودة التقديم: بتتحفظ في جهاز المتقدم ويكمّل منها لو الصفحة قفلت ──
+    const DRAFT_KEY = "gascool_application_draft_v1";
+    let draftTimer = null;
+
+    function saveDraft() {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        if (state.sendStatus === "success") return;
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            personal: state.personal, education: state.education,
+            languages: state.languages, references: state.references,
+            elapsed: Date.now() - state.startedAt, savedAt: Date.now(),
+          }));
+        } catch (e) {}
+      }, 600);
+    }
+
+    function clearDraft() {
+      clearTimeout(draftTimer);
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
+
+    function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d || !d.personal || Date.now() - (d.savedAt || 0) > 7 * 24 * 3600 * 1000) { clearDraft(); return false; }
+        if (!(d.personal.name || d.personal.phone || d.personal.job)) return false;
+        Object.assign(state.personal, d.personal);
+        Object.assign(state.education, d.education || {});
+        Object.assign(state.languages, d.languages || {});
+        Object.assign(state.references, d.references || {});
+        state.startedAt = Date.now() - (Number(d.elapsed) || 0);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function discardDraft() {
+      clearDraft();
+      location.reload();
+    }
+
     function needsIQTest() {
-      return ["مبرمج", "مهندس", "إداري"].includes(state.personal.job);
+      return ["مبرمج", "مهندس", "إداري", "محاسب", "أخصائي نظم معلومات", "أخصائي سلامة وصحة مهنية"].includes(state.personal.job);
     }
 
     function handleJobChange() {
@@ -1037,7 +1819,7 @@
             <label>الوظيفة المطلوب شغلها <span class="req">*</span></label>
             <select onchange="setField('personal','job',this.value); handleJobChange();">
               <option value="">اختر الوظيفة</option>
-              ${["مبرمج","مهندس","إداري","فني","سواق","عامل خدمات"].map(v => `
+              ${["مبرمج","مهندس","إداري","فني","سواق","عامل خدمات","محاسب","أخصائي نظم معلومات","أخصائي سلامة وصحة مهنية"].map(v => `
                 <option value="${v}" ${state.personal.job === v ? "selected" : ""}>${v}</option>
               `).join("")}
             </select>
@@ -1048,6 +1830,17 @@
             <select onchange="setField('personal','mil',this.value)">
               ${["أدى الخدمة","معفى","مؤجل","لم يبلغ السن"].map(v => `<option ${state.personal.mil === v ? "selected":""}>${v}</option>`).join("")}
             </select>
+          </div>
+          <div class="field full">
+            <label>الصورة الشخصية <span class="req">*</span></label>
+            <div class="photo-box">
+              <div class="photo-preview" id="photoPreview">${state.personal.photoData ? `<img src="${state.personal.photoData}" alt="الصورة الشخصية">` : "لم يتم اختيار صورة"}</div>
+              <div class="photo-actions">
+                <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(this)">
+                <div class="hint" id="photoHint">صورة شخصية واضحة للوجه بخلفية فاتحة (JPG أو PNG). بيتم تصغيرها تلقائيًا.</div>
+                ${state.personal.photoData ? `<button type="button" class="btn prev" style="padding:5px 12px" onclick="removePhoto()">حذف الصورة</button>` : ""}
+              </div>
+            </div>
           </div>
         </div>
         ${navHtml()}
@@ -1395,7 +2188,92 @@
       }
     }
 
+    function handlePhoto(input) {
+      const file = input.files && input.files[0];
+      const hint = $("photoHint");
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { hint.textContent = "❌ الملف ده مش صورة"; input.value = ""; return; }
+      hint.textContent = "⏳ جاري تجهيز الصورة...";
+      const reader = new FileReader();
+      reader.onerror = () => { hint.textContent = "❌ تعذر قراءة الصورة، جرّب صورة تانية"; };
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => { hint.textContent = "❌ الصيغة دي مش مدعومة. استخدم صورة JPG أو PNG"; input.value = ""; };
+        img.onload = () => {
+          const MAX = 480;
+          const ratio = Math.min(1, MAX / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * ratio);
+          c.height = Math.round(img.height * ratio);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const data = c.toDataURL("image/jpeg", 0.82);
+          if (data.length > 1200000) { hint.textContent = "❌ الصورة كبيرة قوي، اختار صورة تانية"; return; }
+          state.personal.photoData = data;
+          renderPage0();
+          saveDraft();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      state.personal.photoData = "";
+      renderPage0();
+      saveDraft();
+    }
+
+    // يحوّل الأرقام العربية (٠١٢) لإنجليزي ويشيل أي حاجة غير الأرقام
+    function digitsOnly(v) {
+      return String(v || "")
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/\D/g, "");
+    }
+
+    function validateApplication() {
+      const errs = [];
+      const p = state.personal;
+      if (!(p.name || "").trim()) errs.push("الاسم بالكامل مطلوب");
+      if (!p.job) errs.push("اختار الوظيفة المطلوبة");
+      if (!p.photoData) errs.push("الصورة الشخصية مطلوبة");
+      if ((p.phone || "").trim() && !/^01[0125]\d{8}$/.test(digitsOnly(p.phone))) errs.push("رقم التليفون لازم يكون 11 رقم ويبدأ بـ 01");
+      if ((p.nid || "").trim() && digitsOnly(p.nid).length !== 14) errs.push("الرقم القومي لازم يكون 14 رقم");
+      if (needsIQTest() && !state.iqDone) errs.push("لازم تسلّم اختبار الذكاء الأول");
+      return errs;
+    }
+
+    // يحوّل جدول (خبرات / دورات / أقارب) لنص: كل صف في سطر، والخانات بينها " | "
+    function rowsToText(rows, keys) {
+      return (rows || [])
+        .map(r => keys.map(k => String((r && r[k]) || "").trim()).join(" | "))
+        .filter(line => line.replace(/[\s|]/g, "") !== "")
+        .join("\n");
+    }
+
+    function languagesToText() {
+      const L = (state.languages.langs) || {};
+      const names = { en: "الإنجليزية", fr: "الفرنسية", ot: (state.languages.otherLang || "").trim() || "أخرى" };
+      return Object.keys(names).map(k => {
+        const sp = L[k + "_sp"] || "", rd = L[k + "_rd"] || "", wr = L[k + "_wr"] || "";
+        if (!sp && !rd && !wr) return "";
+        return names[k] + ": محادثة " + (sp || "-") + " / قراءة " + (rd || "-") + " / كتابة " + (wr || "-");
+      }).filter(Boolean).join("\n");
+    }
+
     async function sendToSheets() {
+      if (state.sendStatus === "sending" || state.sendStatus === "success") return;
+      const errs = validateApplication();
+      if (errs.length) {
+        state.sendStatus = "invalid";
+        state.sendErrors = errs;
+        renderPage5();
+        return;
+      }
+      state.sendErrors = [];
       state.sendStatus = "sending";
       state.sendError = "";
       renderPage5();
@@ -1414,8 +2292,8 @@
         birthplace: state.personal.bplace || "",
         address: state.personal.addr || "",
         marital: state.personal.marital || "",
-        phone: state.personal.phone || "",
-        national_id: state.personal.nid || "",
+        phone: digitsOnly(state.personal.phone),
+        national_id: digitsOnly(state.personal.nid),
         job_applied: state.personal.job || "",
         military: state.personal.mil || "",
         education: state.education.edu || "",
@@ -1425,6 +2303,16 @@
         iq_score: needsIQTest() ? String(score) : "",
         iq_pct: needsIQTest() ? `${pct}%` : "",
         iq_grade: needsIQTest() ? grade : "Not Required",
+        experience: rowsToText(state.education.exp, ["job","emp","from","to","reason"]),
+        courses: rowsToText(state.education.courses, ["name","inst","from","to","note"]),
+        languages: languagesToText(),
+        skills: state.languages.skills || "",
+        extra_notes: state.languages.extra || "",
+        relatives: rowsToText(state.references.refs, ["name","rel","job","phone"]),
+        photo_data: state.personal.photoData || "",
+        app_no: state.appNo || (state.appNo = makeAppNo()),
+        form_ms: Date.now() - state.startedAt,
+        website: (document.getElementById("hpWebsite") || {}).value || "",
       };
 
       const scriptUrl = GASCOOL_SCRIPT_URL.trim();
@@ -1435,32 +2323,35 @@
         return;
       }
 
+      const body = JSON.stringify(payload);
+      const opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body };
+
       try {
-        const params = new URLSearchParams(payload);
-        await new Promise((resolve, reject) => {
-          const img = new Image();
-          let done = false;
+        let reply = null;
+        try {
+          // نحاول نقرا رد السيرفر (عشان نعرض رقم الطلب أو رسالة الخطأ)
+          const res = await fetch(scriptUrl, opts);
+          try { reply = await res.json(); } catch (e) { reply = null; }
+        } catch (corsErr) {
+          // المتصفح منع قراءة الرد: نبعت تاني بدون قراءة (آمن: رقم الطلب نفسه بيمنع التكرار)
+          await fetch(scriptUrl, Object.assign({ mode: "no-cors" }, opts));
+        }
 
-          const finish = () => {
-            if (done) return;
-            done = true;
-            resolve();
-          };
-
-          img.onload = finish;
-          img.onerror = finish;
-          img.src = scriptUrl + "?" + params.toString();
-
-          setTimeout(() => {
-            if (!done) reject(new Error("timeout"));
-          }, 8000);
-        });
-
-        state.sendStatus = "success";
-        state.sendError = "";
+        if (reply && reply.status === "error") {
+          state.sendStatus = "error";
+          state.sendError = reply.message || "السيرفر رفض الطلب";
+        } else {
+          state.sendStatus = "success";
+          state.sendError = "";
+          state.sendDuplicate = !!(reply && reply.duplicate);
+          if (reply && reply.appNo) state.appNo = reply.appNo;
+          clearDraft();
+        }
       } catch (e) {
         state.sendStatus = "error";
-        state.sendError = "فشل إرسال البيانات إلى Google Sheets. تأكدي من رابط الـ Web App ثم حاولي مرة أخرى.";
+        state.sendError = navigator.onLine === false
+          ? "مفيش اتصال بالإنترنت. اتأكد من النت وجرّب تاني."
+          : "فشل إرسال البيانات. جرّب مرة تانية بعد شوية.";
       }
 
       renderPage5();
@@ -1474,6 +2365,7 @@
       $("page-5").innerHTML = `
         ${sectionTitle("ملخص طلب التقديم")}
 
+        ${state.personal.photoData ? `<div style="text-align:center;margin-bottom:12px"><img src="${state.personal.photoData}" alt="" style="width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--border)"></div>` : ""}
         <div class="stats-grid">
           <div class="stat">
             <div class="stat-label">اسم المتقدم</div>
@@ -1513,7 +2405,8 @@
           </div>
         `}
 
-        ${state.sendStatus === "success" ? `<div class="alert success">✅ تم إرسال البيانات إلى Google Sheets بنجاح</div>` : ""}
+        ${state.sendStatus === "success" ? `<div class="alert success">✅ تم إرسال طلبك بنجاح.<br>رقم طلبك: <b style="font-size:18px;letter-spacing:1px;direction:ltr;display:inline-block">${escapeHtml(state.appNo || "")}</b><br><span style="font-size:12px">احتفظ بالرقم ده للمتابعة مع الموارد البشرية.</span>${state.sendDuplicate ? `<br><span style="font-size:12px">ملاحظة: في طلب سابق بنفس الرقم القومي لنفس الوظيفة.</span>` : ""}</div>` : ""}
+        ${state.sendStatus === "invalid" ? `<div class="alert error">❌ راجع البيانات دي قبل الإرسال:<ul class="errlist">${(state.sendErrors || []).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
         ${state.sendStatus === "error" ? `<div class="alert error">❌ ${escapeHtml(state.sendError)}</div>` : ""}
 
         <div class="note-box">
@@ -1524,8 +2417,8 @@
           <div></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn accent" onclick="window.print()">🖨 طباعة</button>
-            <button class="btn primary" onclick="sendToSheets()" ${state.sendStatus === "sending" ? "disabled" : ""}>
-              ${state.sendStatus === "sending" ? "⏳ جاري الإرسال..." : "📤 إرسال البيانات"}
+            <button class="btn primary" onclick="sendToSheets()" ${state.sendStatus === "sending" || state.sendStatus === "success" ? "disabled" : ""}>
+              ${state.sendStatus === "sending" ? "⏳ جاري الإرسال..." : state.sendStatus === "success" ? "✅ تم الإرسال" : "📤 إرسال البيانات"}
             </button>
           </div>
         </div>
@@ -1555,7 +2448,18 @@
     }
 
 
+    const draftRestored = restoreDraft();
     renderAll();
+    if (draftRestored) {
+      const page0 = $("page-0");
+      const note = document.createElement("div");
+      note.className = "note-box";
+      note.innerHTML = '📝 رجّعنا بياناتك اللي كنت كاتبها قبل كده. <button type="button" class="btn prev" style="padding:3px 10px;margin-right:8px" onclick="discardDraft()">ابدأ من جديد</button>';
+      page0.insertBefore(note, page0.firstChild);
+    }
+    document.addEventListener("input", saveDraft);
+    document.addEventListener("change", saveDraft);
   </script>
-</body>
-</html>
+
+
+</body></html>
